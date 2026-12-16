@@ -30,3 +30,9 @@ Thumbs.db
 
 # Assembled upload copies (rebuild with make_submission.R)
 submission/
+
+# Demo video build (regenerate with reports/demo; see 08_README.md)
+reports/demo/node_modules/
+reports/demo/build/
+reports/demo/audio/
+reports/demo/lines.json

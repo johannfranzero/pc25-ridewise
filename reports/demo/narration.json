@@ -1,0 +1,342 @@
+[
+  {
+    "id": "intro",
+    "lines": [
+      {
+        "id": "intro_01",
+        "caption": "This is RideWise, an analytics system built in R that helps a bike-share operator match bike supply to rental demand.",
+        "speak": "This is RideWise, an analytics system built in R that helps a bike-share operator match bike supply to rental demand."
+      },
+      {
+        "id": "intro_02",
+        "caption": "In this demo we show how the system works, the statistical methods we applied, and the insights and recommendations that come out of the analysis.",
+        "speak": "In this demo we show how the system works, the statistical methods we applied, and the insights and recommendations that come out of the analysis."
+      }
+    ]
+  },
+  {
+    "id": "problem",
+    "lines": [
+      {
+        "id": "problem_01",
+        "caption": "The operator has to decide how to size the active fleet, when to schedule rebalancing crews, and when to do maintenance.",
+        "speak": "The operator has to decide how to size the active fleet, when to schedule rebalancing crews, and when to do maintenance."
+      },
+      {
+        "id": "problem_02",
+        "caption": "We answer four questions. Do daily rentals differ by weather? Which factors explain daily volume? Can we predict high-demand hours? And what demand should we expect over the next eight weeks?",
+        "speak": "We answer four questions. Do daily rentals differ by weather? Which factors explain daily volume? Can we predict high-demand hours? And what demand should we expect over the next eight weeks?"
+      },
+      {
+        "id": "problem_03",
+        "caption": "The data are the UCI Bike Sharing Dataset from Capital Bikeshare in Washington D.C., covering 2011 and 2012: 17,379 hourly records and 731 daily records, licensed CC BY 4.0.",
+        "speak": "The data are the U C I Bike Sharing Dataset from Capital Bikeshare in Washington D.C., covering 2011 and 2012: 17,379 hourly records and 731 daily records, licensed Creative Commons Attribution 4.0."
+      }
+    ]
+  },
+  {
+    "id": "pipeline",
+    "lines": [
+      {
+        "id": "pipeline_01",
+        "caption": "Everything is computed in R. One main script, the analysis pipeline, runs eight steps in order: cleaning, exploration, inference, regression, classification, ANCOVA, time series and recommendations.",
+        "speak": "Everything is computed in R. One main script, the analysis pipeline, runs eight steps in order: cleaning, exploration, inference, regression, classification, ann-cova, time series and recommendations."
+      },
+      {
+        "id": "pipeline_02",
+        "caption": "Each step saves its results to the outputs folder as CSV tables, saved models and figures. This full run took 22.3 seconds.",
+        "speak": "Each step saves its results to the outputs folder as CSV tables, saved models and figures. This full run took 22.3 seconds."
+      },
+      {
+        "id": "pipeline_03",
+        "caption": "The dashboard and the written report both read from that same folder, so every number you see is produced by the code, never typed in by hand.",
+        "speak": "The dashboard and the written report both read from that same folder, so every number you see is produced by the code, never typed in by hand."
+      },
+      {
+        "id": "pipeline_04",
+        "caption": "We used renv to lock package versions, set seed 2026 for every random split, and used project-relative paths, so anyone can reproduce the results.",
+        "speak": "We used R env to lock package versions, set seed 2026 for every random split, and used project-relative paths, so anyone can reproduce the results."
+      }
+    ]
+  },
+  {
+    "id": "login",
+    "lines": [
+      {
+        "id": "login_01",
+        "caption": "The dashboard is a Shiny app styled with bslib. Access is protected by shinymanager, using an encrypted SQLite database created from environment variables, so no password is written in the code.",
+        "speak": "The dashboard is a Shiny app styled with B S lib. Access is protected by shinymanager, using an encrypted S Q Lite database created from environment variables, so no password is written in the code."
+      },
+      {
+        "id": "login_02",
+        "caption": "A wrong password is rejected with an error message.",
+        "speak": "A wrong password is rejected with an error message."
+      },
+      {
+        "id": "login_03",
+        "caption": "For this recording we continue in a local demo session. After signing in, the sidebar shows the user's name and role, and nine numbered screens.",
+        "speak": "For this recording we continue in a local demo session. After signing in, the sidebar shows the user's name and role, and nine numbered screens."
+      }
+    ]
+  },
+  {
+    "id": "overview",
+    "lines": [
+      {
+        "id": "overview_01",
+        "caption": "Screen one is the executive overview. Over two years the system recorded 3,292,679 rentals, an average of 4,504 per day, and 2012 grew 64.9% over 2011.",
+        "speak": "Screen one is the executive overview. Over two years the system recorded 3,292,679 rentals, an average of 4,504 per day, and 2012 grew 64.9% over 2011."
+      },
+      {
+        "id": "overview_02",
+        "caption": "The busiest window is 5 PM to 7 PM on working days, at about 509 rentals per hour.",
+        "speak": "The busiest window is 5 PM to 7 PM on working days, at about 509 rentals per hour."
+      },
+      {
+        "id": "overview_03",
+        "caption": "The trend chart shows daily rentals, a seven-day average and the eight-week forecast band. Below it are the key findings, the status of our three models, and the top recommendations.",
+        "speak": "The trend chart shows daily rentals, a seven-day average and the eight-week forecast band. Below it are the key findings, the status of our three models, and the top recommendations."
+      }
+    ]
+  },
+  {
+    "id": "quality",
+    "lines": [
+      {
+        "id": "quality_01",
+        "caption": "Screen two documents the data and the quality audit. The raw files had no missing cells and no duplicate rows.",
+        "speak": "Screen two documents the data and the quality audit. The raw files had no missing cells and no duplicate rows."
+      },
+      {
+        "id": "quality_02",
+        "caption": "165 calendar hours are absent from the hourly file. We recorded them but did not fill them in, because inventing rows would fabricate data.",
+        "speak": "165 calendar hours are absent from the hourly file. We recorded them but did not fill them in, because inventing rows would fabricate data."
+      },
+      {
+        "id": "quality_03",
+        "caption": "2,180 windspeed zeros were treated as missing and later imputed with the training median only, 3 hours with weather code 4 were merged into Rain or Snow, and 505 high outliers were flagged but kept, because they are real peaks.",
+        "speak": "2,180 windspeed zeros were treated as missing and later imputed with the training median only, 3 hours with weather code 4 were merged into Rain or Snow, and 505 high outliers were flagged but kept, because they are real peaks."
+      },
+      {
+        "id": "quality_04",
+        "caption": "The cleaning log and the data dictionary are shown here, and both can be downloaded.",
+        "speak": "The cleaning log and the data dictionary are shown here, and both can be downloaded."
+      }
+    ]
+  },
+  {
+    "id": "explore",
+    "lines": [
+      {
+        "id": "explore_01",
+        "caption": "Screen three is for exploration. The filters for year, season, weather and day type update all four charts, the statistics table and the row count.",
+        "speak": "Screen three is for exploration. The filters for year, season, weather and day type update all four charts, the statistics table and the row count."
+      },
+      {
+        "id": "explore_02",
+        "caption": "Filtering to working days keeps 11,865 hours and 500 days. Hourly rentals are right-skewed, with a median of 142 and a mean of 189.",
+        "speak": "Filtering to working days keeps 11,865 hours and 500 days. Hourly rentals are right-skewed, with a median of 142 and a mean of 189."
+      },
+      {
+        "id": "explore_03",
+        "caption": "Working days peak at 8 AM and 5 PM, a commuter pattern, while weekends peak at 1 PM. Reset brings back all the data.",
+        "speak": "Working days peak at 8 AM and 5 PM, a commuter pattern, while weekends peak at 1 PM. Reset brings back all the data."
+      }
+    ]
+  },
+  {
+    "id": "tests",
+    "lines": [
+      {
+        "id": "tests_01",
+        "caption": "Screen four shows the hypothesis tests. For question one we ran a one-way ANOVA of daily rentals by weather. We checked normality with Shapiro-Wilk and equal variances with Levene's test, p = 0.052, so the classic ANOVA was used, with Welch's ANOVA as a robustness check.",
+        "speak": "Screen four shows the hypothesis tests. For question one we ran a one-way ann-ova of daily rentals by weather. We checked normality with Shapiro-Wilk and equal variances with Levene's test, p equals 0.052, so the classic ann-ova was used, with Welch's ann-ova as a robustness check."
+      },
+      {
+        "id": "tests_02",
+        "caption": "The result is significant: F = 40.1, p < 0.001, with eta squared 0.099, a medium effect. Clear days average 4,877 rentals, Mist or Cloudy 4,036, and Rain or Snow 1,803. Tukey's test finds all three pairs different.",
+        "speak": "The result is significant: F equals 40.1, p below 0.001, with eta squared 0.099, a medium effect. Clear days average 4,877 rentals, Mist or Cloudy 4,036, and Rain or Snow 1,803. Tukey's test finds all three pairs different."
+      },
+      {
+        "id": "tests_03",
+        "caption": "A Welch t-test found no clear difference in total daily rentals between working days and weekends: p = 0.110, Cohen's d = -0.13.",
+        "speak": "A Welch t-test found no clear difference in total daily rentals between working days and weekends: p equals 0.110, Cohen's d equals -0.13."
+      },
+      {
+        "id": "tests_04",
+        "caption": "A chi-square test shows that high-demand days depend on the season: chi-square = 85.8, p < 0.001, Cramer's V = 0.34. 42.0% of summer days are high-demand, against 2.8% in winter.",
+        "speak": "A chi-square test shows that high-demand days depend on the season: chi-square equals 85.8, p below 0.001, Cramer's V equals 0.34. 42.0% of summer days are high-demand, against 2.8% in winter."
+      }
+    ]
+  },
+  {
+    "id": "regression",
+    "lines": [
+      {
+        "id": "regression_01",
+        "caption": "Screen five answers question two with linear regression on the daily data, using an 80-20 train-test split: 585 training days and 146 test days.",
+        "speak": "Screen five answers question two with linear regression on the daily data, using an 80 20 train-test split: 585 training days and 146 test days."
+      },
+      {
+        "id": "regression_02",
+        "caption": "Temperature alone explains 38.4% of the variation. The multiple model adds humidity, wind, weather, season, day type and year. We left out feels-like temperature because its VIF was 60.1, and we added a squared temperature term because the effect is curved.",
+        "speak": "Temperature alone explains 38.4% of the variation. The multiple model adds humidity, wind, weather, season, day type and year. We left out feels-like temperature because its V I F was 60.1, and we added a squared temperature term because the effect is curved."
+      },
+      {
+        "id": "regression_03",
+        "caption": "The selected model explains 84.9% of the variation, with a test RMSE of 805 and an MAE of 580 rentals per day.",
+        "speak": "The selected model explains 84.9% of the variation, with a test R M S E of 805 and an M A E of 580 rentals per day."
+      },
+      {
+        "id": "regression_04",
+        "caption": "In the what-if panel the saved model predicts demand with a 95% prediction interval. Switching from Clear to Rain or Snow lowers the prediction by about 1,932 rentals per day, holding the other factors constant.",
+        "speak": "In the what-if panel the saved model predicts demand with a 95% prediction interval. Switching from Clear to Rain or Snow lowers the prediction by about 1,932 rentals per day, holding the other factors constant."
+      },
+      {
+        "id": "regression_05",
+        "caption": "The four diagnostic plots check the residuals. These coefficients are associations in observational data, not causal effects.",
+        "speak": "The four diagnostic plots check the residuals. These coefficients are associations in observational data, not causal effects."
+      }
+    ]
+  },
+  {
+    "id": "classification",
+    "lines": [
+      {
+        "id": "classification_01",
+        "caption": "Screen six answers question three with logistic regression on the hourly data. An hour counts as high-demand when rentals exceed 281, the 75th percentile of the training data only, set after the 70-30 split to avoid leakage.",
+        "speak": "Screen six answers question three with logistic regression on the hourly data. An hour counts as high-demand when rentals exceed 281, the 75th percentile of the training data only, set after the 70 30 split to avoid leakage."
+      },
+      {
+        "id": "classification_02",
+        "caption": "On unseen hours the model reaches a ROC AUC of 0.914. At the default threshold of 0.50, accuracy is 0.855 and F1 is 0.689.",
+        "speak": "On unseen hours the model reaches a R O C, A U C of 0.914. At the default threshold of 0.50, accuracy is 0.855 and F 1 is 0.689."
+      },
+      {
+        "id": "classification_03",
+        "caption": "Moving the threshold to 0.35, the F1-optimal value chosen on the training data, raises recall to 0.767 and F1 to 0.701. The confusion matrix and the dot on the ROC curve update live.",
+        "speak": "Moving the threshold to 0.35, the F 1-optimal value chosen on the training data, raises recall to 0.767 and F 1 to 0.701. The confusion matrix and the dot on the R O C curve update live."
+      },
+      {
+        "id": "classification_04",
+        "caption": "A majority-class baseline that never predicts a peak gets 0.751 accuracy, but its precision and F1 are undefined, because it makes zero positive predictions.",
+        "speak": "A majority-class baseline that never predicts a peak gets 0.751 accuracy, but its precision and F 1 are undefined, because it makes zero positive predictions."
+      },
+      {
+        "id": "classification_05",
+        "caption": "The odds-ratio plot shows that evening-peak hours have 9.4 times the odds of high demand compared with midday, holding the other factors constant.",
+        "speak": "The odds-ratio plot shows that evening-peak hours have 9.4 times the odds of high demand compared with midday, holding the other factors constant."
+      }
+    ]
+  },
+  {
+    "id": "ancova",
+    "lines": [
+      {
+        "id": "ancova_01",
+        "caption": "Screen seven uses ANCOVA to test weather while adjusting for temperature. The temperature by weather interaction was not significant, p = 0.400, so the equal-slopes assumption holds.",
+        "speak": "Screen seven uses ann-cova to test weather while adjusting for temperature. The temperature by weather interaction was not significant, p equals 0.400, so the equal-slopes assumption holds."
+      },
+      {
+        "id": "ancova_02",
+        "caption": "At the same temperature, Clear days average 4,774 rentals and Rain or Snow days 2,197, and weather remains significant, with a partial eta squared of 0.101.",
+        "speak": "At the same temperature, Clear days average 4,774 rentals and Rain or Snow days 2,197, and weather remains significant, with a partial eta squared of 0.101."
+      },
+      {
+        "id": "ancova_03",
+        "caption": "A factorial ANOVA found no weather by day-type interaction, p = 0.598. Because weather was not randomly assigned, this is an observational result, not an experiment.",
+        "speak": "A factorial ann-ova found no weather by day-type interaction, p equals 0.598. Because weather was not randomly assigned, this is an observational result, not an experiment."
+      }
+    ]
+  },
+  {
+    "id": "forecast",
+    "lines": [
+      {
+        "id": "forecast_01",
+        "caption": "Screen eight answers question four with time series. We trained on the first 675 days and held out the last 56.",
+        "speak": "Screen eight answers question four with time series. We trained on the first 675 days and held out the last 56."
+      },
+      {
+        "id": "forecast_02",
+        "caption": "We compared naive, seasonal naive, ETS and ARIMA models. ARIMA won, with a MAPE of 70.5% against 76.8% for the seasonal-naive baseline. MAPE is inflated by a few very low holiday days; the median error is 10.5%.",
+        "speak": "We compared naive, seasonal naive, E T S and a-reema models. a-reema won, with a mape of 70.5% against 76.8% for the seasonal-naive baseline. mape is inflated by a few very low holiday days; the median error is 10.5%."
+      },
+      {
+        "id": "forecast_03",
+        "caption": "A Ljung-Box test on the residuals, p = 0.210, shows they look like white noise.",
+        "speak": "A Ljung-Box test on the residuals, p equals 0.210, shows they look like white noise."
+      },
+      {
+        "id": "forecast_04",
+        "caption": "Refit on all 731 days, the model expects about 2,201 rentals per day over the next eight weeks. Because the data end in 2012, this forecast is illustrative, and it should be used as a planning range.",
+        "speak": "Refit on all 731 days, the model expects about 2,201 rentals per day over the next eight weeks. Because the data end in 2012, this forecast is illustrative, and it should be used as a planning range."
+      }
+    ]
+  },
+  {
+    "id": "recommendations",
+    "lines": [
+      {
+        "id": "recommendations_01",
+        "caption": "Screen nine turns the evidence into 4 actions, each with an owner, a timing, and a link to its evidence.",
+        "speak": "Screen nine turns the evidence into 4 actions, each with an owner, a timing, and a link to its evidence."
+      },
+      {
+        "id": "recommendations_02",
+        "caption": "One: have the full active fleet out from 5 PM to 7 PM on working days, and use the hourly model as a next-day alert for high-demand hours.",
+        "speak": "One: have the full active fleet out from 5 PM to 7 PM on working days, and use the hourly model as a next-day alert for high-demand hours."
+      },
+      {
+        "id": "recommendations_03",
+        "caption": "Two: finish rebalancing before the 8 AM and 5 PM working-day peaks, and before the 1 PM peak on weekends.",
+        "speak": "Two: finish rebalancing before the 8 AM and 5 PM working-day peaks, and before the 1 PM peak on weekends."
+      },
+      {
+        "id": "recommendations_04",
+        "caption": "Three: do maintenance at night, on rain or snow days, which are associated with 1,932 fewer rentals per day, and in the quietest winter months.",
+        "speak": "Three: do maintenance at night, on rain or snow days, which are associated with 1,932 fewer rentals per day, and in the quietest winter months."
+      },
+      {
+        "id": "recommendations_05",
+        "caption": "Four: plan the next eight weeks with ranges, around 2,201 rentals per day, and prepare early for spring growth.",
+        "speak": "Four: plan the next eight weeks with ranges, around 2,201 rentals per day, and prepare early for spring growth."
+      }
+    ]
+  },
+  {
+    "id": "limits",
+    "lines": [
+      {
+        "id": "limits_01",
+        "caption": "Our results have limits. The data are observational. Days are autocorrelated, with a lag-one autocorrelation of 0.85, so p-values may be too small. And two years is short for yearly seasonality.",
+        "speak": "Our results have limits. The data are observational. Days are autocorrelated, with a lag-one autocorrelation of 0.85, so p-values may be too small. And two years is short for yearly seasonality."
+      },
+      {
+        "id": "limits_02",
+        "caption": "On ethics and privacy: the data contain no personal information, only hourly counts, weather and calendar fields, and the dashboard is behind a login.",
+        "speak": "On ethics and privacy: the data contain no personal information, only hourly counts, weather and calendar fields, and the dashboard is behind a login."
+      },
+      {
+        "id": "limits_03",
+        "caption": "The full project report is knitted from the same outputs, with numbered figures, model equations and the complete code.",
+        "speak": "The full project report is knitted from the same outputs, with numbered figures, model equations and the complete code."
+      }
+    ]
+  },
+  {
+    "id": "outro",
+    "lines": [
+      {
+        "id": "outro_01",
+        "caption": "Finally, log out ends the session and shows the signed-out screen.",
+        "speak": "Finally, log out ends the session and shows the signed-out screen."
+      },
+      {
+        "id": "outro_02",
+        "caption": "That is RideWise: clean data, tested statistics, validated models, and clear recommendations, all reproducible in R. Thank you for watching.",
+        "speak": "That is RideWise: clean data, tested statistics, validated models, and clear recommendations, all reproducible in R. Thank you for watching."
+      }
+    ]
+  }
+]

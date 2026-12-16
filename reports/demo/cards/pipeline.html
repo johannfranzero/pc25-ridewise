@@ -1,0 +1,48 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0}
+body{width:1536px;height:864px;overflow:hidden;font-family:Inter,'Segoe UI',sans-serif;color:#0E1A2B;background:#F4F6F9}
+body.dark{background:radial-gradient(1200px 700px at 80% 10%,#1B2E4B 0%,#0E1A2B 60%);color:#fff}
+.pad{padding:64px 88px}
+.eyebrow{font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#1F4FD1}
+.dark .eyebrow{color:#8FB0FF}
+h1{font-size:76px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:42px;font-weight:750;letter-spacing:-.015em;margin:10px 0 28px}
+.muted{color:#5B6B82}.dark .muted{color:#A9B6C9}
+.card{background:#fff;border:1px solid #E3E8EF;border-radius:10px;padding:22px 24px}
+[data-step]{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+[data-step].on{opacity:1;transform:none}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#E8EEFC;color:#1F4FD1}
+.tag.o{background:#FCEEE7;color:#C2410C}.tag.g{background:#E3F3F1;color:#0F766E}
+</style></head><body class="">
+  <div class="pad" style="padding-top:52px">
+    <div class="eyebrow" data-step="0">How the system works</div>
+    <h2 data-step="0" style="margin-bottom:22px">One R pipeline, one source of truth</h2>
+    <div style="display:grid;grid-template-columns:1.05fr 1fr;gap:28px">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div data-step="0" class="card" style="padding:14px 20px"><span class="tag">data/raw</span>&nbsp; hour.csv · day.csv <span class="muted">(never modified)</span></div>
+        <div data-step="0" class="card" style="padding:14px 20px"><b>04_Analysis_Pipeline.R</b> runs, in order:
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin-top:8px;font-size:15px;font-family:'JetBrains Mono',monospace">
+          <span>01_clean.R</span><span>05_classification.R</span><span>02_eda.R</span><span>06_ancova.R</span><span>03_inference.R</span><span>07_timeseries.R</span><span>04_regression.R</span><span>08_recommendations.R</span></div></div>
+        <div data-step="1" class="card" style="padding:14px 20px"><span class="tag g">outputs/</span>&nbsp; tables (CSV) · models (RDS) · figures (PNG)</div>
+        <div data-step="2" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="card" style="padding:14px 20px;border-left:4px solid #1F4FD1"><b>Shiny dashboard</b><div class="muted" style="font-size:15px">9 screens, secure login</div></div>
+          <div class="card" style="padding:14px 20px;border-left:4px solid #C2410C"><b>R Markdown report</b><div class="muted" style="font-size:15px">knitted to HTML</div></div></div>
+        <div data-step="3" style="display:flex;gap:10px;flex-wrap:wrap"><span class="tag">renv.lock</span><span class="tag">set.seed(2026)</span><span class="tag">here::here()</span><span class="tag o">split before preprocessing</span></div>
+      </div>
+      <div data-step="1" style="background:#0E1A2B;color:#D6E2F5;border-radius:10px;padding:18px 22px;font-family:'JetBrains Mono',monospace;font-size:15px;line-height:1.5;white-space:pre">======================================================================
+ PIPELINE COMPLETE
+======================================================================
+                   step status seconds
+           R/01_clean.R     ok     1.5
+             R/02_eda.R     ok     3.7
+       R/03_inference.R     ok     1.4
+      R/04_regression.R     ok     3.1
+  R/05_classification.R     ok     7.4
+          R/06_ancova.R     ok     1.4
+      R/07_timeseries.R     ok     3.6
+ R/08_recommendations.R     ok     0.2
+Total time: 22.3 s
+</div>
+    </div>
+  </div><script>window.step=k=>document.querySelectorAll('[data-step]').forEach(e=>{if(+e.dataset.step<=k)e.classList.add('on')});</script></body></html>

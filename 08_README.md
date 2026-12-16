@@ -83,6 +83,21 @@ The login uses **shinymanager** with an encrypted SQLite database (`dashboard/cr
 
 If `outputs/` is missing, the dashboard shows a message telling you to run the pipeline first.
 
+### Demo video (optional rebuild)
+
+The demo video is recorded from the real dashboard by scripts in `reports/demo/`. The narration is written by `make_narration.R` from `outputs/tables`, so the spoken numbers are computed too. It needs Windows (for the offline voice), Node.js and Microsoft Edge.
+
+```bash
+Rscript 04_Analysis_Pipeline.R > reports/demo/pipeline_log.txt   # run log shown in the video
+Rscript reports/demo/make_narration.R                             # narration.json
+cd reports/demo && npm install                                    # Playwright + ffmpeg
+node -e "const n=require('./narration.json');require('fs').writeFileSync('lines.json',JSON.stringify(n.flatMap(s=>s.lines.map(l=>({id:l.id,text:l.speak})))))"
+powershell -ExecutionPolicy Bypass -File tts.ps1 -InFile lines.json -OutDir audio -Voice Mark -Rate 1.05
+# start the login app on port 4321 (shiny::runApp("dashboard", port = 4321))
+# and the demo-session app on port 4323 (Rscript reports/demo/run_demo_app.R), then:
+node record_demo.mjs                                              # build/RideWise_Demo.mp4
+```
+
 ---
 
 ## Repository structure

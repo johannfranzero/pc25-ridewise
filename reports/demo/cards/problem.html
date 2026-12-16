@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0}
+body{width:1536px;height:864px;overflow:hidden;font-family:Inter,'Segoe UI',sans-serif;color:#0E1A2B;background:#F4F6F9}
+body.dark{background:radial-gradient(1200px 700px at 80% 10%,#1B2E4B 0%,#0E1A2B 60%);color:#fff}
+.pad{padding:64px 88px}
+.eyebrow{font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#1F4FD1}
+.dark .eyebrow{color:#8FB0FF}
+h1{font-size:76px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:42px;font-weight:750;letter-spacing:-.015em;margin:10px 0 28px}
+.muted{color:#5B6B82}.dark .muted{color:#A9B6C9}
+.card{background:#fff;border:1px solid #E3E8EF;border-radius:10px;padding:22px 24px}
+[data-step]{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+[data-step].on{opacity:1;transform:none}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#E8EEFC;color:#1F4FD1}
+.tag.o{background:#FCEEE7;color:#C2410C}.tag.g{background:#E3F3F1;color:#0F766E}
+</style></head><body class="">
+  <div class="pad">
+    <div class="eyebrow" data-step="0">The problem</div>
+    <h2 data-step="0">How should the operator size the active fleet, schedule rebalancing crews and time maintenance so supply meets demand?</h2>
+    <div data-step="1" style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px">
+      <div class="card"><div style="font-weight:700;font-size:20px;color:#1F4FD1">Q1 Weather</div><div style="font-size:18px;margin:10px 0 16px;min-height:76px">Do mean daily rentals differ across weather conditions?</div><span class="tag o">One-way ANOVA</span></div><div class="card"><div style="font-weight:700;font-size:20px;color:#1F4FD1">Q2 Drivers</div><div style="font-size:18px;margin:10px 0 16px;min-height:76px">Which factors explain daily rental volume, and by how much?</div><span class="tag o">Linear regression</span></div><div class="card"><div style="font-weight:700;font-size:20px;color:#1F4FD1">Q3 Peaks</div><div style="font-size:18px;margin:10px 0 16px;min-height:76px">Can we predict which hours will be high-demand?</div><span class="tag o">Logistic regression</span></div><div class="card"><div style="font-weight:700;font-size:20px;color:#1F4FD1">Q4 Outlook</div><div style="font-size:18px;margin:10px 0 16px;min-height:76px">What daily demand should we expect over the next 8 weeks?</div><span class="tag o">Time-series forecast</span></div>
+    </div>
+    <div data-step="2" class="card" style="margin-top:22px;display:flex;gap:40px;align-items:center;font-size:18px">
+      <div><div class="muted" style="font-size:14px">Data</div><b>UCI Bike Sharing Dataset</b> · Capital Bikeshare, Washington D.C.</div>
+      <div><div class="muted" style="font-size:14px">Hourly records</div><b>17,379</b></div>
+      <div><div class="muted" style="font-size:14px">Daily records</div><b>731</b></div>
+      <div><div class="muted" style="font-size:14px">License</div><b>CC BY 4.0</b></div>
+    </div>
+  </div><script>window.step=k=>document.querySelectorAll('[data-step]').forEach(e=>{if(+e.dataset.step<=k)e.classList.add('on')});</script></body></html>
