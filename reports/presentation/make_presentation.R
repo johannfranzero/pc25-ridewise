@@ -246,7 +246,7 @@ slides <- list(
   tags$section(class = "slide title",
     div(class = "kicker", "Thank you"), h1("Questions?"),
     div(class = "sub", "Report: 02_Project_Report.html · Dashboard: shiny::runApp(\"dashboard\") · Code: 04_Analysis_Pipeline.R"),
-    p(style = "margin-top:20px;font-size:15px;color:#C9D3E4", "GitHub: [REPOSITORY URL]"),
+    p(style = "margin-top:20px;font-size:15px;color:#C9D3E4", "GitHub: https://github.com/johannfranzero/pc25-ridewise"),
     div(class = "foot", span("RideWise · PC25 Final Project"), span(n_slide + 1)))
 )
 
