@@ -1,0 +1,8 @@
+kpi,value,display
+total_rentals,3292679,"3,292,679"
+avg_per_day,4504.3488372093025,"4,504"
+growth_2012_vs_2011,0.6487579870694544,64.9%
+peak_window_start_hr,17,17:00-19:00 (working days)
+peak_window_mean_per_hour,508.75874439642337,509
+days_covered,731,731
+hours_covered,17379,"17,379"

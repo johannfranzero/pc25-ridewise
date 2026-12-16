@@ -1,0 +1,14 @@
+# RideWise dashboard login settings.
+# Copy this file to .Renviron (same folder), replace every "change-me" value,
+# restart R, then run: source("dashboard/setup_credentials.R")
+# .Renviron is listed in .gitignore and must never be committed.
+
+RIDEWISE_DB_PASSPHRASE=change-me-long-random-passphrase
+
+RIDEWISE_ADMIN_USER=analyst
+RIDEWISE_ADMIN_PASSWORD=change-me
+RIDEWISE_ADMIN_NAME=Operations Analyst
+
+RIDEWISE_VIEWER_USER=viewer
+RIDEWISE_VIEWER_PASSWORD=change-me
+RIDEWISE_VIEWER_NAME=Guest Viewer

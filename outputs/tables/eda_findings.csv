@@ -1,0 +1,6 @@
+chart,finding
+eda_01_hist_hourly_cnt,"Hourly rentals are strongly right-skewed (median 142, mean 189, skewness 1.28). 2.9% of hours are IQR outliers on the high side; they are real peak demand and are kept."
+eda_02_daily_by_weather,"Clear days average 4,877 rentals, Mist/Cloudy days 4,036 and Rain/Snow days 1,803 (63% lower than Clear). Whether this difference is statistically significant is tested in 03_inference.R."
+eda_03_temp_vs_daily_loess,"Daily rentals are associated with temperature (Pearson r = 0.63). The LOESS curve peaks at about 27.0 °C (5,829 rentals/day) and falls to 4,679 at the hottest temperature (35.3 °C), so the relationship is not purely linear."
+eda_04_hourly_profile_workingday,"Working days peak at 17:00 (525 rentals/hour on average) with a second peak at 08:00 (477/hour), a pattern consistent with commuting. Weekends and holidays peak at 13:00 (373/hour)."
+eda_05_daily_trend_7day,"Total rentals grew 64.9% from 2011 to 2012 (1,243,103 to 2,049,576), with a strong yearly cycle: demand is highest in summer and lowest in winter."

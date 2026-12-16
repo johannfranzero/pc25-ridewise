@@ -1,0 +1,8 @@
+test,check,method,statistic,p_value,result,p_display
+anova_weather,Normality of residuals,Shapiro-Wilk,0.985,8.604489163625192e-7,Residuals deviate from normal; with n = 731 the F-test is robust to this (central limit theorem),< 0.001
+anova_weather,Equal variances,Levene (median-centred),2.968,0.05205181364099284,Variances similar: classic ANOVA used,0.052
+anova_weather,Robustness: Welch ANOVA,oneway.test(var.equal = FALSE),65.175,1.521212888628371e-15,Same conclusion as the classic ANOVA,< 0.001
+anova_weather,Group sizes,Count per group,21,NA,Smallest group (Rain/Snow) has 21 days; groups are unbalanced,
+ttest_workingday,Normality within groups,Shapiro-Wilk per group,NA,3.489374116346776e-7,At least one group is non-normal; large samples make the t-test robust,< 0.001
+ttest_workingday,Equal variances,Levene (median-centred),4.345,0.037457323247032985,"Welch t-test does not assume equal variances, so it is used regardless",0.037
+chisq_highdemand_season,Expected counts >= 5,Smallest expected count,44.561,NA,Met,

@@ -1,0 +1,7 @@
+topic,finding
+decomposition,STL shows a strong trend (strength 0.81) and a weak weekly cycle (strength 0.03): Sat is the strongest weekday (+154 vs average) and Sun the weakest (-225).
+holdout,"On the 56-day holdout the best model is ARIMA (1,1,1)(1,0,2)[7] (MAPE 70.5%, MAE 1,223, RMSE 1,763), compared with the seasonal-naive baseline at MAPE 76.8%. 80% of actual days fell inside its 95% interval. MAPE is inflated by a few very low holiday-season days: the worst is 26 Dec 2012 (1080% error), and the median absolute % error is 10.5%."
+baseline_note,"The seasonal-naive baseline repeats the last training week (30 Oct to 05 Nov 2012), which contains an unusually low day (30 Oct: 1,096 rentals vs a week median of 5,259). Its weekly dips in the holdout come from that one week, so the baseline is somewhat penalised."
+residuals,"Ljung-Box test on the arima residuals (14 lags): Q = 12.1, p = 0.210. Residuals look like white noise."
+forecast,"Refit on all 731 days, the model forecasts an average of 2,201 rentals/day over the next 8 weeks (95% interval on day 56: 0 to 4,980)."
+uncertainty,"The forecast is illustrative: the data end in December 2012, the weekly ts cannot see the yearly cycle beyond its trend, and the intervals widen quickly. Use it for planning ranges, not exact numbers."

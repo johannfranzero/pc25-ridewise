@@ -1,0 +1,12 @@
+1. Put hour.csv and day.csv (UCI Bike Sharing Dataset, id 275) in data/raw/
+2. Export each screen from the design canvas as PNG into design/:
+   00_plan, 01_overview, 02_data, 03_explore, 04_tests, 05_regression,
+   06_classification, 07_ancova, 08_forecast, 09_recommendations, 10_login, 11_logout
+3. Open a terminal in this folder, type: claude
+4. Paste this:
+
+Read CLAUDE.md and look at every image in design/. Then start Phase 1:
+set up renv, .gitignore, R/00_setup.R, R/01_clean.R and R/02_eda.R, and a first
+version of 04_Analysis_Pipeline.R that runs them. Run everything, fix any errors,
+then show me the quality audit numbers, the files you created, and a commit message.
+Stop there and wait for me before Phase 2.

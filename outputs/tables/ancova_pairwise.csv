@@ -1,0 +1,4 @@
+comparison,difference,se,t,p_adj,p_display,significant
+Clear - (Mist/Cloudy),579.2,113.6,5.1,1.2989516320338623e-6,< 0.001,TRUE
+Clear - (Rain/Snow),2577,320.6,8.04,0,< 0.001,TRUE
+(Mist/Cloudy) - (Rain/Snow),1997.8,326,6.13,1.1592560245077266e-10,< 0.001,TRUE

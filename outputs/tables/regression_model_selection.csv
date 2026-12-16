@@ -1,0 +1,2 @@
+comparison,partial_f,df,p_value,p_display,test_rmse_multiple,test_rmse_quadratic,selected,rule
+multiple vs quadratic (adds temp_c^2),129.02,"1, 573",4.154441336880082e-27,< 0.001,844.1,804.7,quadratic,Keep temp_c^2 only if partial F p < 0.05 on train AND test RMSE is lower

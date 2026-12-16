@@ -1,0 +1,398 @@
+---
+title: "RideWise: Bike-Share Demand Intelligence"
+subtitle: "PC25 R Language w/Lab, Final Project (Week 17), Section 3.6-BSIT, National Teachers College"
+author: "[GROUP NUMBER] · [MEMBER 1], [MEMBER 2], [MEMBER 3], [MEMBER 4]"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  bookdown::html_document2:
+    toc: true
+    toc_float: true
+    toc_depth: 2
+    number_sections: true
+    code_folding: hide
+    theme: flatly
+    fig_caption: true
+    self_contained: true
+---
+
+```{r setup, include = FALSE}
+# The report reads the SAME outputs/ the dashboard reads, so they always agree.
+# Nothing below is typed by hand: every number comes from outputs/tables.
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.align = "center", out.width = "90%")
+source(here::here("R", "00_setup.R"))
+
+# If the analysis has not been run yet (clean session / fresh clone), run it.
+if (!file.exists(file.path(PATHS$tables, "recommendations.csv"))) {
+  source(here::here("04_Analysis_Pipeline.R"))
+}
+
+tbl_files <- list.files(PATHS$tables, pattern = "\\.csv$", full.names = TRUE)
+TB <- stats::setNames(lapply(tbl_files, readr::read_csv, show_col_types = FALSE),
+                      tools::file_path_sans_ext(basename(tbl_files)))
+
+# Small helpers for inline numbers
+kd   <- function(k) TB$kpi_overview$display[TB$kpi_overview$kpi == k]
+qs   <- function(m, col = "hourly") TB$quality_summary[[col]][TB$quality_summary$metric == m]
+fnd  <- function(tab, topic) tab$finding[tab$topic == topic]
+tst  <- function(id) TB$inference_tests[TB$inference_tests$test == id, ]
+cls  <- function(m) TB$classification_summary$value[TB$classification_summary$metric == m]
+rm_  <- function(m) TB$regression_metrics[TB$regression_metrics$model == m, ]
+fig  <- function(name) file.path(PATHS$figures, paste0(name, ".png"))
+kbl  <- function(df, cap, digits = 3) knitr::kable(df, caption = cap, digits = digits,
+                                                   format.args = list(big.mark = ","))
+comma <- scales::comma
+final_reg <- readRDS(file.path(PATHS$models, "regression_models.rds"))$final_model
+best_ts   <- TB$ts_holdout_accuracy[TB$ts_holdout_accuracy$best, ]
+eval_tbl  <- TB$classification_evaluation
+```
+
+# Executive summary {-}
+
+**Decision question.** How should the operator size the active fleet, schedule rebalancing crews and time maintenance so supply meets rental demand?
+
+Using two years of Capital Bikeshare data (`r kd("days_covered")` days, `r kd("total_rentals")` rentals, `r kd("avg_per_day")` per day on average, `r kd("growth_2012_vs_2011")` growth from 2011 to 2012), we found:
+
+```{r exec-findings, results = "asis", echo = FALSE}
+cat(paste0("- **", TB$key_findings$title, ".** ", TB$key_findings$text, collapse = "\n"), "\n")
+```
+
+**Recommendations** (Section \@ref(recommendations)):
+
+```{r exec-recs, results = "asis", echo = FALSE}
+cat(paste0(seq_len(nrow(TB$recommendations)), ". **", TB$recommendations$title, ".** ",
+           TB$recommendations$action, collapse = "\n"), "\n")
+```
+
+All results are statistical associations from observational data, not proof of cause and effect.
+
+# Problem and analytical questions
+
+A bike-share operator must decide how many bikes to keep in service, when crews should move bikes between stations, and when bikes can be taken off the street for maintenance. Too few bikes at a peak loses rentals; too many in a quiet period wastes crew time. We answer four questions:
+
+| # | Question | Method | Section |
+|---|---|---|---|
+| Q1 | Do mean daily rentals differ across weather conditions? | One-way ANOVA (+ Welch t-test, chi-square) | \@ref(inference) |
+| Q2 | Which factors explain daily rental volume, and by how much? | Linear regression | \@ref(regression) |
+| Q3 | Can we predict which hours will be high-demand? | Logistic regression | \@ref(classification) |
+| Q4 | What daily demand should we expect over the next 8 weeks? | Time-series forecast | \@ref(time-series) |
+
+ANCOVA (Section \@ref(ancova)) checks whether the weather effect from Q1 holds once temperature is accounted for.
+
+# Data source, license and dataset-change justification
+
+- **Source:** UCI Machine Learning Repository, *Bike Sharing Dataset* (Fanaee-T & Gama, 2013), built from Capital Bikeshare system data, Washington D.C., `r format(min(load_clean("day")$date))` to `r format(max(load_clean("day")$date))`.
+- **Files:** `hour.csv` (`r comma(qs("Rows (raw)"))` rows) and `day.csv` (`r comma(qs("Rows (raw)", "daily"))` rows). Kept unchanged in `data/raw/`.
+- **License:** Creative Commons Attribution 4.0 (CC BY 4.0). Sharing and adaptation are allowed with credit to the authors.
+- **Unit of analysis:** one hour (classification, hourly profile) or one day (ANOVA, regression, ANCOVA, forecasting).
+- **Target:** `cnt`, the total rentals in the hour/day. `casual` and `registered` add up to `cnt`, so they are never used as predictors (target leakage).
+
+## Dataset change justification
+
+Milestones 1 and 2 used a different dataset.
+
+- **Previous dataset:** [PREVIOUS DATASET]
+- **Reason for change:** [REASON]
+
+The new data provide what the final methods need: a continuous daily target (regression), a binary target derived from it (classification), weather groups with a temperature covariate (ANOVA/ANCOVA) and a long, regular time index (forecasting).
+
+# Cleaning and quality audit
+
+All cleaning is done in `R/01_clean.R`; the raw files are never edited.
+
+```{r quality, echo = FALSE}
+kbl(TB$quality_summary, "Quality audit of the raw files (computed by R/01_clean.R).")
+```
+
+Key points:
+
+- **Absent hours:** `r comma(qs("Absent calendar periods"))` of `r comma(qs("Expected calendar periods"))` expected hours are not in `hour.csv` (mostly overnight hours with no rentals and a storm day). They are **recorded** in `outputs/tables/missing_hours.csv`, **not filled**: we do not fabricate rows.
+- **Windspeed 0 and humidity 0** are physically implausible and are set to `NA` with a flag. They are imputed later with the **training median only**, after each train/test split.
+- **Weather code 4** (heavy rain/snow) occurs only a handful of times and is merged into *Rain/Snow*.
+- **Outliers:** `r comma(qs("cnt IQR outliers (flagged, kept)"))` hours exceed the IQR upper fence (`r qs("cnt IQR upper bound")` rentals). They are real busy hours, so they are flagged and kept.
+
+```{r cleaning-log, echo = FALSE}
+kbl(TB$cleaning_log, "Cleaning log: every rule applied and how many rows it affected.")
+```
+
+The data dictionary (`data/06_Data_Dictionary.csv`) documents every field: type, unit, description, source, role and transformation.
+
+# Exploratory data analysis
+
+```{r desc, echo = FALSE}
+kbl(TB$descriptive_stats, "Descriptive statistics of the cleaned data.", digits = 2)
+```
+
+```{r eda1, echo = FALSE, fig.cap = TB$eda_findings$finding[1]}
+knitr::include_graphics(fig("eda_01_hist_hourly_cnt"))
+```
+
+```{r eda2, echo = FALSE, fig.cap = TB$eda_findings$finding[2]}
+knitr::include_graphics(fig("eda_02_daily_by_weather"))
+```
+
+```{r eda3, echo = FALSE, fig.cap = TB$eda_findings$finding[3]}
+knitr::include_graphics(fig("eda_03_temp_vs_daily_loess"))
+```
+
+```{r eda4, echo = FALSE, fig.cap = TB$eda_findings$finding[4]}
+knitr::include_graphics(fig("eda_04_hourly_profile_workingday"))
+```
+
+```{r eda5, echo = FALSE, fig.cap = TB$eda_findings$finding[5]}
+knitr::include_graphics(fig("eda_05_daily_trend_7day"))
+```
+
+# Inference
+
+All tests use $\alpha = 0.05$.
+
+```{r tests, echo = FALSE}
+TB$inference_tests |>
+  dplyr::transmute(Test = method, H0 = h0, Statistic = paste0(statistic_name, " = ", round(statistic, 2)),
+                   df, p = p_display, `Effect size` = paste0(effect_name, " = ", round(effect_value, 3),
+                                                             " (", effect_label, ")"), Decision = decision) |>
+  kbl("Summary of the three hypothesis tests.")
+```
+
+## Q1: daily rentals by weather (one-way ANOVA)
+
+- $H_0$: `r tst("anova_weather")$h0`
+- $H_1$: `r tst("anova_weather")$h1`
+
+```{r inf1, echo = FALSE, fig.cap = "Daily rentals by weather condition (diamond = mean)."}
+knitr::include_graphics(fig("inf_01_box_weather"))
+```
+
+```{r inf-ass, echo = FALSE}
+TB$inference_assumptions |> dplyr::select(test, check, method, p = p_display, result) |>
+  kbl("Assumption checks for the tests.")
+TB$inference_tukey_weather |> dplyr::select(comparison, diff, ci_low, ci_high, p = p_display) |>
+  kbl("Tukey HSD pairwise comparisons of mean daily rentals.", digits = 1)
+```
+
+**Interpretation.** `r tst("anova_weather")$interpretation`
+
+## Working days vs weekends (Welch t-test)
+
+```{r inf2, echo = FALSE, fig.cap = "Daily rentals on working days vs weekends/holidays."}
+knitr::include_graphics(fig("inf_02_box_workingday"))
+```
+
+**Interpretation.** `r tst("ttest_workingday")$interpretation`
+
+## High-demand days by season (chi-square)
+
+```{r chisq, echo = FALSE}
+kbl(TB$inference_chisq_table, "Observed and expected counts of high-demand days by season.", digits = 1)
+```
+
+```{r inf3, echo = FALSE, fig.cap = "Share of high-demand days by season."}
+knitr::include_graphics(fig("inf_03_highdemand_by_season"))
+```
+
+**Interpretation.** `r tst("chisq_highdemand_season")$interpretation`
+
+**Limitation.** `r TB$inference_limitations$note[1]` These tests treat days as independent, but consecutive days are strongly correlated, so p-values are somewhat optimistic.
+
+# Regression
+
+Daily data were split 80/20 at random (`set.seed(2026)`); missing humidity/windspeed in both sets were filled with the **training** medians.
+
+## Models
+
+Simple model:
+$$`r TB$regression_equations$equation_latex[TB$regression_equations$model == "simple"]`$$
+
+Multiple model:
+$$`r TB$regression_equations$equation_latex[TB$regression_equations$model == "multiple"]`$$
+
+Multiple model with a temperature² term:
+$$`r TB$regression_equations$equation_latex[TB$regression_equations$model == "quadratic"]`$$
+
+`atemp_c` (feels-like temperature) is excluded: `r fnd(TB$regression_findings, "atemp")`
+
+```{r reg-metrics, echo = FALSE}
+TB$regression_metrics |>
+  dplyr::select(model, n_train, n_test, predictors, r2, adj_r2, test_rmse, test_mae, test_r2, selected) |>
+  kbl("Fit on training days and error on unseen test days.")
+```
+
+**Model choice.** `r fnd(TB$regression_findings, "selection")`
+
+```{r reg-coef, echo = FALSE}
+TB$regression_coefficients |> dplyr::filter(model == final_reg) |>
+  dplyr::select(term, estimate, std.error, conf.low, conf.high, p = p_display) |>
+  kbl(sprintf("Coefficients of the selected (%s) model, with 95%% confidence intervals.", final_reg), digits = 2)
+TB$regression_vif |> dplyr::select(model, term, vif_comparable, flag, note) |>
+  kbl("Variance inflation factors (car::vif). 'check_with_atemp' shows why atemp_c is excluded.", digits = 2)
+```
+
+- `r fnd(TB$regression_findings, "fit")`
+- `r fnd(TB$regression_findings, "temperature")`
+- `r fnd(TB$regression_findings, "weather")`
+- `r fnd(TB$regression_findings, "year")`
+
+```{r reg-fig, echo = FALSE, fig.cap = "Predicted vs actual daily rentals on the test days."}
+knitr::include_graphics(fig("reg_02_pred_vs_actual"))
+```
+
+```{r reg-diag, echo = FALSE, fig.cap = sprintf("The four lm() diagnostic plots for the selected (%s) model.", final_reg)}
+knitr::include_graphics(fig(paste0("reg_diag_", final_reg)))
+```
+
+**Diagnostics.** `r fnd(TB$regression_findings, "diagnostics")`
+
+**Causation.** `r fnd(TB$regression_findings, "causation")`
+
+# Classification
+
+**Target.** `r fnd(TB$classification_findings, "target")`
+
+```{r cls-balance, echo = FALSE}
+kbl(TB$classification_class_balance, "Class balance in the training and test hours.")
+eval_tbl |> dplyr::select(model, threshold_rule, tp, fp, tn, fn, accuracy, precision, recall, f1, auc) |>
+  kbl("Test-set performance at the default and F1-optimal thresholds, vs the majority-class baseline.")
+```
+
+- `r fnd(TB$classification_findings, "performance")`
+- `r fnd(TB$classification_findings, "threshold")`
+- **Baseline.** `r fnd(TB$classification_findings, "baseline")`
+
+```{r cls-roc, echo = FALSE, fig.cap = sprintf("ROC curve on the test hours (AUC %.3f, 95%% CI %.3f-%.3f).", cls("auc"), cls("auc_ci_low"), cls("auc_ci_high"))}
+knitr::include_graphics(fig("cls_01_roc"))
+```
+
+```{r cls-cm, echo = FALSE, fig.cap = "Confusion matrix on the test hours."}
+knitr::include_graphics(fig("cls_03_confusion_matrix"))
+```
+
+```{r cls-or, echo = FALSE, fig.cap = "Odds ratios with 95% confidence intervals (log scale)."}
+knitr::include_graphics(fig("cls_02_odds_ratios"))
+```
+
+```{r cls-or-tbl, echo = FALSE}
+TB$classification_odds_ratios |> dplyr::select(term, odds_ratio, conf.low, conf.high, p = p_display, reading) |>
+  kbl("Odds ratios (reference: Midday, non-working day, Clear, Winter, 2011).")
+```
+
+`r fnd(TB$classification_findings, "odds_ratios")` `r fnd(TB$classification_findings, "sensitivity")` `r fnd(TB$classification_findings, "causation")`
+
+# ANCOVA
+
+**Design.** `r fnd(TB$ancova_findings, "design")`
+
+```{r anc-tbl, echo = FALSE}
+kbl(TB$ancova_table |> dplyr::select(term, sum_sq, df, f, p = p_display, partial_eta2, effect_label),
+    "ANCOVA (type III sums of squares): cnt ~ temp_c + weather.")
+kbl(TB$ancova_assumptions |> dplyr::select(check, method, p = p_display, result), "ANCOVA assumption checks.")
+kbl(TB$ancova_adjusted_means |> dplyr::select(weather, days, raw_mean_cnt, adjusted_mean, adj_ci_low, adj_ci_high),
+    "Raw vs temperature-adjusted mean daily rentals (emmeans).", digits = 0)
+```
+
+```{r anc1, echo = FALSE, fig.cap = "Daily rentals vs temperature, with parallel ANCOVA lines per weather group."}
+knitr::include_graphics(fig("anc_01_scatter_group_lines"))
+```
+
+```{r anc2, echo = FALSE, fig.cap = "Raw vs temperature-adjusted means by weather."}
+knitr::include_graphics(fig("anc_02_adjusted_vs_raw"))
+```
+
+- `r fnd(TB$ancova_findings, "ancova")`
+- `r fnd(TB$ancova_findings, "adjusted_means")`
+- `r fnd(TB$ancova_findings, "assumptions")`
+
+## Supplement: factorial ANOVA (weather × working day)
+
+```{r fact, echo = FALSE}
+kbl(TB$ancova_factorial_table |> dplyr::select(term, df, f, p = p_display, partial_eta2),
+    "Factorial ANOVA: cnt ~ weather * workingday.")
+```
+
+```{r anc3, echo = FALSE, fig.cap = "Interaction plot: weather × day type."}
+knitr::include_graphics(fig("anc_03_interaction_weather_workingday"))
+```
+
+`r fnd(TB$ancova_findings, "factorial")`
+
+# Time series
+
+Daily rentals were treated as a series with weekly frequency (7). Models were trained on 2011-01-01 to 2012-11-05 and tested on the last 56 days.
+
+```{r ts-stl, echo = FALSE, fig.cap = "STL decomposition of daily rentals (weekly period)."}
+knitr::include_graphics(fig("ts_01_stl"))
+```
+
+`r fnd(TB$ts_findings, "decomposition")`
+
+```{r ts-acc, echo = FALSE}
+TB$ts_holdout_accuracy |> dplyr::select(description, mae, rmse, mape, mdape, coverage_95, best) |>
+  kbl("Holdout accuracy over the last 56 days (best model by MAPE marked TRUE).", digits = 1)
+```
+
+- `r fnd(TB$ts_findings, "holdout")`
+- `r fnd(TB$ts_findings, "baseline_note")`
+- `r fnd(TB$ts_findings, "residuals")`
+
+```{r ts-hold, echo = FALSE, fig.cap = "Holdout forecasts vs actual rentals."}
+knitr::include_graphics(fig("ts_02_holdout_comparison"))
+```
+
+```{r ts-fc, echo = FALSE, fig.cap = sprintf("8-week forecast from %s refit on all 731 days, with 80%% and 95%% intervals.", best_ts$description)}
+knitr::include_graphics(fig("ts_03_forecast_8weeks"))
+```
+
+`r fnd(TB$ts_findings, "forecast")` **Uncertainty.** `r fnd(TB$ts_findings, "uncertainty")`
+
+# Recommendations
+
+```{r recs, echo = FALSE}
+TB$recommendations |> dplyr::select(id, title, action, owner, when, evidence) |>
+  kbl("Recommendations, owners, timing and supporting evidence.")
+```
+
+# Limitations
+
+```{r lims, results = "asis", echo = FALSE}
+cat(paste0("- **", TB$limitations$limitation, ":** ", TB$limitations$detail, collapse = "\n"), "\n")
+```
+
+# Ethics and privacy
+
+- The data are public, aggregated counts per hour/day. They contain no rider names, IDs, trips or locations, so no personal data are processed.
+- The dataset is licensed CC BY 4.0 and the authors are credited here and in the dashboard.
+- The dashboard is behind a login. Passwords are hashed and stored in an encrypted SQLite database created from environment variables; no password is written in code or committed to Git.
+- All findings are presented as associations from observational data, never as causes.
+- Using demand forecasts to cut service in low-demand areas could reduce access for some communities; decisions should also consider coverage and equity, not only demand.
+
+# Reproducibility
+
+To reproduce everything from a fresh clone:
+
+```r
+renv::restore()                          # install the exact package versions
+source("04_Analysis_Pipeline.R")         # runs R/01 to R/08, writes outputs/
+# copy .Renviron.example to .Renviron, fill it in, restart R
+source("dashboard/setup_credentials.R")  # creates the encrypted login database
+shiny::runApp("dashboard")
+rmarkdown::render("reports/01_Project_Report.Rmd", output_file = "02_Project_Report.html")
+```
+
+Randomness is fixed with `set.seed(2026)`; all paths are relative via `here::here()`.
+
+```{r session}
+sessionInfo()
+```
+
+# References {-}
+
+- Fanaee-T, H., & Gama, J. (2013). Event labeling combining ensemble detectors and background knowledge. *Progress in Artificial Intelligence*, 2(2), 113–127. https://doi.org/10.1007/s13748-013-0040-3
+- Fanaee-T, H. (2013). *Bike Sharing Dataset* [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5W894 (CC BY 4.0)
+- Hyndman, R. J., & Athanasopoulos, G. (2021). *Forecasting: Principles and Practice* (3rd ed.). OTexts. https://otexts.com/fpp3/
+- Fox, J., & Weisberg, S. (2019). *An R Companion to Applied Regression* (3rd ed.). Sage.
+- R Core Team (2026). *R: A Language and Environment for Statistical Computing*. R Foundation for Statistical Computing.
+
+# Appendix: analysis code {-}
+
+```{r appendix-code, eval = FALSE, code = unlist(lapply(c("R/00_setup.R", list.files(here::here("R"), pattern = "^0[1-8].*\\.R$", full.names = FALSE) |> (\(x) file.path("R", x))()), function(f) c(paste("#####", f, "#####"), readLines(here::here(f)), "")))}
+```

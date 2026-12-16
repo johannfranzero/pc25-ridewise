@@ -1,0 +1,4 @@
+weather,slope_per_degree,ci_low,ci_high
+Clear,149.2,132.1,166.3
+Mist/Cloudy,170.2,145,195.5
+Rain/Snow,139.6,57.4,221.9

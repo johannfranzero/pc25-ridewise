@@ -1,0 +1,16 @@
+model,date,weather,actual,fitted,residual,cooks_d
+simple,2011-08-27,Mist/Cloudy,1115,5615,-4500,0.0155
+simple,2012-10-29,Rain/Snow,22,4076,-4054,0.0068
+simple,2012-09-29,Clear,8555,4733,3822,0.0059
+simple,2012-10-20,Clear,8090,4359,3731,0.0053
+simple,2012-09-15,Clear,8714,5155,3559,0.0066
+multiple,2012-10-30,Mist/Cloudy,1096,4753,-3657,0.0327
+multiple,2012-03-17,Mist/Cloudy,7836,4483,3353,0.0413
+multiple,2012-10-29,Rain/Snow,22,3368,-3346,0.1168
+multiple,2012-11-25,Clear,2424,5366,-2942,0.025
+multiple,2012-07-07,Clear,4840,7666,-2826,0.0203
+quadratic,2012-10-30,Mist/Cloudy,1096,4423,-3327,0.033
+quadratic,2012-10-29,Rain/Snow,22,3213,-3191,0.1198
+quadratic,2012-03-17,Mist/Cloudy,7836,4964,2872,0.0384
+quadratic,2012-05-14,Mist/Cloudy,2843,5599,-2756,0.0152
+quadratic,2012-11-25,Clear,2424,4958,-2534,0.0232

@@ -1,0 +1,5 @@
+season,observed_normal,observed_high,expected_normal,expected_high,pct_high,std_residual_high
+Winter,176,5,135.7,45.3,2.8,-7.97
+Spring,122,62,137.9,46.1,33.7,3.14
+Summer,109,79,140.9,47.1,42,6.24
+Fall,141,37,133.4,44.6,20.8,-1.5

@@ -1,0 +1,6 @@
+group_var,group,n,mean,sd,median
+weather,Clear,463,4876.8,1879.5,4844
+weather,Mist/Cloudy,247,4035.9,1809.1,4040
+weather,Rain/Snow,21,1803.3,1240.3,1817
+workingday,No,231,4330.2,2052.1,4459
+workingday,Yes,500,4584.8,1878.4,4582

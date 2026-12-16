@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="RideWise logo">
+  <rect width="40" height="40" rx="10" fill="#1F4FD1"/>
+  <circle cx="12.5" cy="25" r="6" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
+  <circle cx="27.5" cy="25" r="6" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
+  <path d="M12.5 25 L18 15 L24 15 L27.5 25 M18 15 L21 25 L12.5 25" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M22.5 11.5 L26 11.5" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

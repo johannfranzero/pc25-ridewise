@@ -1,0 +1,7 @@
+weather,workingday,days,mean_cnt,se
+Clear,No,156,4587.3,163.9
+Clear,Yes,307,5023.9,101.2
+Mist/Cloudy,No,70,3936.8,230.1
+Mist/Cloudy,Yes,177,4075,132.7
+Rain/Snow,No,5,1815.4,713.7
+Rain/Snow,Yes,16,1799.5,292.8

@@ -1,0 +1,13 @@
+model,check,method,statistic,p_value,p_display,result
+simple,Normality of residuals,Shapiro-Wilk,0.986,2.9039258070649158e-5,< 0.001,Assumption violated at 5% level
+simple,Constant variance,Non-constant variance score test (car::ncvTest),4.44,0.03510417040983118,0.035,Assumption violated at 5% level
+simple,Independence of residuals,Durbin-Watson (training days kept in date order),0.556,0,< 0.001,Assumption violated at 5% level
+simple,Influential points,Cook's distance > 4/n,9,NA,,9 days above the 4/n guide; none removed
+multiple,Normality of residuals,Shapiro-Wilk,0.966,1.7766285207538296e-10,< 0.001,Assumption violated at 5% level
+multiple,Constant variance,Non-constant variance score test (car::ncvTest),30.887,2.7355507077257186e-8,< 0.001,Assumption violated at 5% level
+multiple,Independence of residuals,Durbin-Watson (training days kept in date order),1.102,0,< 0.001,Assumption violated at 5% level
+multiple,Influential points,Cook's distance > 4/n,35,NA,,35 days above the 4/n guide; none removed
+quadratic,Normality of residuals,Shapiro-Wilk,0.973,8.184946962313529e-9,< 0.001,Assumption violated at 5% level
+quadratic,Constant variance,Non-constant variance score test (car::ncvTest),0.037,0.846450967275326,0.846,No evidence of violation
+quadratic,Independence of residuals,Durbin-Watson (training days kept in date order),1.245,0,< 0.001,Assumption violated at 5% level
+quadratic,Influential points,Cook's distance > 4/n,36,NA,,36 days above the 4/n guide; none removed

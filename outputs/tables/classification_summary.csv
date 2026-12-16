@@ -1,0 +1,9 @@
+metric,value
+auc,0.9142530840577079
+auc_ci_low,0.9065598857764698
+auc_ci_high,0.9219462823389459
+f1_threshold,0.35000000000000003
+cutoff_cnt,281
+auc_with_interaction,0.9532964911049779
+train_hours,12163
+test_hours,5216

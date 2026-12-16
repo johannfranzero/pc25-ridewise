@@ -1,0 +1,5 @@
+model,lags,fitdf,q_statistic,p_value,p_display,result
+naive,14,0,89.29,5.17808018685173e-13,< 0.001,Residuals still autocorrelated: some pattern is not captured
+seasonal_naive,14,0,234.82,0,< 0.001,Residuals still autocorrelated: some pattern is not captured
+ets,14,0,70.95,1.2985335029469525e-9,< 0.001,Residuals still autocorrelated: some pattern is not captured
+arima,14,5,12.07,0.20960732950378813,0.210,Residuals look like white noise

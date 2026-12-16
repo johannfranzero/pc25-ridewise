@@ -1,0 +1,20 @@
+step,dataset,rule,rows_affected,action
+1,hourly,Parse dteday as Date (YYYY-MM-DD),17379,Created `date`; hourly file also gets `datetime` = date + hr
+2,hourly,Convert normalised weather fields to real units,17379,temp_c = temp*41; atemp_c = atemp*50; humidity = hum*100; windspeed_kmh = windspeed*67
+3,hourly,Windspeed == 0 treated as missing,2180,Flagged in windspeed_zero_flag; windspeed_kmh set to NA (imputed later with TRAINING median only)
+4,hourly,Humidity == 0 treated as missing (sensor failure),22,Flagged in humidity_zero_flag; humidity set to NA (imputed later with TRAINING median only)
+5,hourly,Merge weathersit 4 (heavy rain/snow) into 3,3,"weather: 1 Clear, 2 Mist/Cloudy, 3 Rain/Snow"
+6,hourly,Recode numeric codes as labelled factors,17379,season 1-4 = Winter/Spring/Summer/Fall; yr 0/1 = 2011/2012; weekday 0 = Sun; workingday/holiday 0/1 = No/Yes
+7,hourly,IQR outlier rule on cnt (below -321.5 or above 642.5),505,Flagged in cnt_outlier_flag; rows kept
+8,daily,Parse dteday as Date (YYYY-MM-DD),731,Created `date`; hourly file also gets `datetime` = date + hr
+9,daily,Convert normalised weather fields to real units,731,temp_c = temp*41; atemp_c = atemp*50; humidity = hum*100; windspeed_kmh = windspeed*67
+10,daily,Windspeed == 0 treated as missing,0,Flagged in windspeed_zero_flag; windspeed_kmh set to NA (imputed later with TRAINING median only)
+11,daily,Humidity == 0 treated as missing (sensor failure),1,Flagged in humidity_zero_flag; humidity set to NA (imputed later with TRAINING median only)
+12,daily,Merge weathersit 4 (heavy rain/snow) into 3,0,"weather: 1 Clear, 2 Mist/Cloudy, 3 Rain/Snow"
+13,daily,Recode numeric codes as labelled factors,731,season 1-4 = Winter/Spring/Summer/Fall; yr 0/1 = 2011/2012; weekday 0 = Sun; workingday/holiday 0/1 = No/Yes
+14,daily,IQR outlier rule on cnt (below -1054.0 or above 10162.0),0,Flagged in cnt_outlier_flag; rows kept
+15,hourly,"Absent calendar hours (expected 17,544)",165,Recorded in outputs/tables/missing_hours.csv; NOT filled (no fabricated rows)
+16,daily,Absent calendar days (expected 731),0,None to record
+17,both,Exact duplicate rows,0,None found; nothing removed
+18,both,Dates with humidity == 0 readings,1,Affected date(s): 2011-03-10
+19,both,casual/registered excluded from predictors,0,Kept in files for description only; they sum to cnt (target leakage)

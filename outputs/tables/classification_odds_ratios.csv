@@ -1,0 +1,14 @@
+term,odds_ratio,conf.low,conf.high,p.value,p_display,significant,reading
+hour_blockNight (0-5),0.001273,7.241e-5,0.005648,2.870564987929251e-11,< 0.001,TRUE,vs reference group
+hour_blockMorning peak (6-9),2.457,2.077,2.91,1.289031407550064e-25,< 0.001,TRUE,vs reference group
+hour_blockEvening peak (16-19),9.388,8.036,10.99,6.693134828796033e-173,< 0.001,TRUE,vs reference group
+hour_blockLate (20-23),0.4249,0.3541,0.5088,2.1004017093399624e-20,< 0.001,TRUE,vs reference group
+workingdayYes,0.8031,0.7129,0.9049,3.1544536482894497e-4,< 0.001,TRUE,vs reference group
+weatherMist/Cloudy,0.8831,0.7688,1.014,0.07801845337538321,0.078,FALSE,vs reference group
+weatherRain/Snow,0.3367,0.2561,0.4397,2.7891858972241746e-15,< 0.001,TRUE,vs reference group
+temp_c,1.129,1.115,1.144,6.942287176574795e-80,< 0.001,TRUE,per +1 °C
+humidity,0.9853,0.9815,0.989,2.7165613864073353e-14,< 0.001,TRUE,per +1 % humidity
+seasonSpring,3.16,2.534,3.95,2.6810236382471663e-24,< 0.001,TRUE,vs reference group
+seasonSummer,2.195,1.683,2.869,7.4238449944633594e-9,< 0.001,TRUE,vs reference group
+seasonFall,5.231,4.289,6.4,4.452035699862267e-59,< 0.001,TRUE,vs reference group
+year2012,4.683,4.162,5.275,5.981326575304659e-144,< 0.001,TRUE,vs reference group

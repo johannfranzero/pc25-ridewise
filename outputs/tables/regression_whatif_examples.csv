@@ -1,0 +1,4 @@
+scenario,temp_c,humidity,windspeed_kmh,weather,season,workingday,year,fit,lwr,upr,lwr_floor0
+"Typical working day, Clear, Summer 2012",20.260847,NA,NA,Clear,Summer,Yes,2012,6457,4967,7947,4967
+Same day but Rain/Snow,20.260847,NA,NA,Rain/Snow,Summer,Yes,2012,4525,2991,6059,2991
+Cold Clear Winter working day 2012,8,NA,NA,Clear,Winter,Yes,2012,2741,1257,4226,1257

@@ -1,0 +1,4 @@
+model,threshold_rule,threshold,tp,fp,tn,fn,accuracy,precision,recall,specificity,f1,auc,note
+Logistic regression,Default 0.50,0.5,836,293,3624,463,0.8551,0.7405,0.6436,0.9252,0.6886,0.9143,
+Logistic regression,F1-optimal (chosen on training data),0.35000000000000003,997,550,3367,302,0.8367,0.6445,0.7675,0.8596,0.7006,0.9143,
+Majority-class baseline,Always predicts 'not high-demand',0.5,0,0,3917,1299,0.751,NA,0,1,NA,0.5,"Predicts no positives, so TP + FP = 0: precision = 0/0 and F1 are undefined (NA); recall = 0"

@@ -1,0 +1,19 @@
+metric,hourly,daily
+Rows (raw),17379,731
+Columns (raw),17,16
+Missing cells (raw),0,0
+Duplicate rows,0,0
+Duplicate date/hour keys,0,0
+Expected calendar periods,17544,731
+Absent calendar periods,165,0
+Days with at least one absent hour,76,NA
+Windspeed zero -> NA,2180,0
+Weather code 4 merged into 3,3,0
+Humidity zero -> NA,22,1
+"cnt IQR outliers (flagged, kept)",505,0
+cnt IQR upper bound,642.5,10162
+casual + registered != cnt,0,0
+weekday code != calendar day,0,0
+Daily cnt != sum of hourly cnt,0,0
+Rows (cleaned),17379,731
+Columns (cleaned),21,19

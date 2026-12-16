@@ -1,0 +1,4 @@
+model,method,headline,detail,status
+Daily demand regression,Linear regression (quadratic),Test R² 0.84,RMSE 805 / MAE 580 rentals per day on 146 held-out days,Validated on test set
+Peak-hour classifier,Logistic regression (glm),AUC 0.914,"F1 0.69 at 0.50, 0.70 at 0.35; baseline accuracy 0.751",Validated on test set
+8-week forecast,"ARIMA (1,1,1)(1,0,2)[7]",MdAPE 10.5%,MAPE 70.5% on the 56-day holdout vs 76.8% baseline; illustrative beyond 2012,Validated on holdout (illustrative)

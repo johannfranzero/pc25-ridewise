@@ -1,0 +1,9 @@
+topic,finding
+fit,"The simple model (temperature only) explains 38.4% of the variation in daily rentals on the training days (test RMSE 1,561). The quadratic model explains 84.9% (adjusted R² = 0.847) and cuts the test RMSE to 805 rentals/day (MAE 580)."
+temperature,"Temperature has a curved association with rentals: at the median training temperature (20.3 °C) one extra degree is associated with +112 rentals/day, and the fitted curve peaks at about 26.9 °C, holding the other factors constant."
+weather,"Compared with Clear days, Mist/Cloudy days are associated with -436 rentals/day and Rain/Snow days with -1,932, holding temperature, season and the other factors constant."
+year,"2012 is associated with +1,902 rentals/day compared with 2011 under the same conditions, consistent with growth of the system."
+atemp,"atemp_c (feels-like temperature) is excluded: added to the model its VIF is 60.1 and temp_c's becomes 64.5 (> 10), because both measure almost the same thing."
+selection,"Adding temp_c²: partial F p < 0.001, test RMSE 805 vs 844 without it, so the quadratic model is selected."
+diagnostics,"Diagnostics for the quadratic model: residual normality is violated (Shapiro-Wilk p < 0.001), constant variance holds (p = 0.846), and residuals are autocorrelated in time (Durbin-Watson = 1.25, p < 0.001). 36 days exceed the Cook's distance guide and were kept (largest misses are listed with dates in regression_largest_residuals.csv). 6 training day(s) get a negative fitted value: a straight-line model can extrapolate below zero on very cold days. Coefficient estimates remain usable, but standard errors and p-values may be too optimistic."
+causation,"These coefficients describe associations in observational data. They do not prove that, for example, warmer weather causes more rentals; other factors that move with temperature (season, daylight, events) may contribute."

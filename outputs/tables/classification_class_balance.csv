@@ -1,0 +1,3 @@
+set,hours,high_demand,pct_high,cutoff_cnt,rule
+test,5216,1299,24.9,281,high_demand = 1 if cnt > 281 (75th percentile of TRAINING cnt)
+train,12163,3027,24.89,281,high_demand = 1 if cnt > 281 (75th percentile of TRAINING cnt)

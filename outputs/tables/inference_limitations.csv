@@ -1,0 +1,4 @@
+limitation,value,note
+Autocorrelation,0.846,"Lag-1 autocorrelation of daily rentals is 0.85. Days are not independent, so the tests' p-values are likely too small; treat them as indicative."
+Observational data,NA,"No variable was randomly assigned. Significant results show association, not causation (e.g. weather also differs by season)."
+Unbalanced weather groups,21,"Only 21 Rain/Snow days, so that group's mean has a wide confidence interval."

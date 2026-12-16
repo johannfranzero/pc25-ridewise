@@ -1,0 +1,6 @@
+check,method,statistic,p_value,result,p_display
+Homogeneity of regression slopes,temp_c x weather interaction (type III F),0.917,0.40035696440340657,Slopes are similar across weather groups: ANCOVA is appropriate,0.400
+Equal residual variance across groups,Levene (median-centred) on residuals,4.524,0.011149005482027243,Residual variances differ between groups,0.011
+Normality of residuals,Shapiro-Wilk,0.983,2.0471931936387986e-7,Residuals deviate from normal; with n = 731 the F-tests are robust to this,< 0.001
+Linear covariate relationship,Adding temp_c^2 (F test),122.694,1.8672130115978506e-26,The temperature relationship is curved; a sensitivity check with temp_c^2 is reported,< 0.001
+Covariate independent of group,ANOVA temp_c ~ weather,5.377,0.004808556800535596,"If significant, groups differ in temperature, which is exactly why adjustment matters",0.005

@@ -1,0 +1,4 @@
+weather,adjusted_mean,adj_ci_low,adj_ci_high,adjusted_mean_quadratic,days,raw_mean_cnt,mean_temp_c,adjustment,at_temp_c
+Clear,4774.1,4643,4905.2,5422,463,4876.8,21,-102.7,20.3
+Mist/Cloudy,4194.9,4015.3,4374.5,4688.4,247,4035.9,19.3,159,20.3
+Rain/Snow,2197.1,1582,2812.2,2538.9,21,1803.3,17.8,393.8,20.3

@@ -1,0 +1,8 @@
+limitation,detail
+Observational data,"No variable was randomly assigned, so all results are associations, not causes."
+Autocorrelation,"Lag-1 autocorrelation of daily rentals is 0.85. Days are not independent, so the tests' p-values are likely too small; treat them as indicative."
+Two years only,"2011-2012 only: two yearly cycles are too few to estimate yearly seasonality reliably, and the system was still growing."
+Missing hours,"165 of 17,544 calendar hours are absent from the hourly file; they were recorded, not filled."
+Sensor zeros,"2,180 hourly windspeed zeros and 22 humidity zeros were treated as missing and imputed with training medians."
+Single city,Capital Bikeshare (Washington D.C.) only; results may not transfer to other cities or to today's fleet.
+Forecast horizon,"The data end on 31 Dec 2012, so the 8-week forecast cannot be validated and is illustrative."

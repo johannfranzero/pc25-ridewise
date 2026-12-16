@@ -1,0 +1,5 @@
+term,sum_sq,df,f,p_value,partial_eta2,p_display,effect_label
+(Intercept),21556630.545,1,10.492,0.0012534769182567633,NA,0.001,
+temp_c,974205771.917,1,474.161,2.5388151694236157e-81,0.395,< 0.001,large
+weather,167161759.357,2,40.68,1.7920819342495948e-17,0.101,< 0.001,medium
+Residuals,1493685047.52,727,NA,NA,NA,,

@@ -1,0 +1,32 @@
+# Secrets and credentials (never commit)
+.Renviron
+dashboard/credentials.sqlite
+*.sqlite
+
+# R session files
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata
+
+# renv: commit renv.lock, renv/activate.R and renv/settings.json; ignore the library
+renv/library/
+renv/local/
+renv/cellar/
+renv/lock/
+renv/python/
+renv/sandbox/
+renv/staging/
+
+# Knitting leftovers
+reports/*_cache/
+reports/*_files/
+*.knit.md
+*.utf8.md
+
+# OS clutter
+.DS_Store
+Thumbs.db
+
+# Assembled upload copies (rebuild with make_submission.R)
+submission/

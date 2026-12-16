@@ -1,0 +1,6 @@
+topic,finding
+ancova,"After adjusting for temperature, weather is still significantly associated with daily rentals (F = 40.7, p < 0.001, partial eta-squared = 0.101, medium). Temperature itself is the stronger covariate (F = 474.2, partial eta-squared = 0.395)."
+adjusted_means,"At the same (mean) temperature of 20.3 °C, Clear days average 4,774 rentals and Rain/Snow days 2,197: a gap of 2,577, compared with a raw gap of 3,074. 3 of 3 adjusted pairwise differences are significant (Tukey)."
+assumptions,"Slopes are homogeneous (temp_c x weather p = 0.400). Residual variances differ (Levene p = 0.011); residuals are not normal (Shapiro p < 0.001). The temperature effect is curved (p < 0.001), so adjusted means are also given with a temp_c² term as a sensitivity check (Clear 5,422, Rain/Snow 2,539)."
+factorial,"Factorial ANOVA: weather x day type interaction F = 0.52, p = 0.598 (partial eta-squared = 0.001). There is no evidence that the weather association differs between working days and weekends. The smallest cell (Rain/Snow, workingday = No) has only 5 days."
+design,"This is an observational study, not a randomized experiment: weather was not assigned to days. ANCOVA adjusts for temperature statistically, but other differences between rainy and clear days (season, events) may remain. Results are associations, not causal effects."

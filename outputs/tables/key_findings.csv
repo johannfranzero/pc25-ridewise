@@ -1,0 +1,5 @@
+id,title,text
+1,Weather matters,"Mean daily rentals differ by weather (F = 40.1, p < 0.001, eta-squared 0.10): Clear 4,877 vs Rain/Snow 1,803 per day."
+2,Temperature and year drive volume,"The quadratic regression explains 85% of daily variation (test RMSE 805). 2012 is associated with 1,902 more rentals/day than 2011."
+3,Peaks are predictable,A logistic model flags high-demand hours (> 281 rentals) with ROC AUC 0.914 on unseen hours.
+4,Commuter rhythm,"Working days peak at 08:00 and 17:00; weekends peak at 13:00. Total demand is similar, timing is not."

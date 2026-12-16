@@ -1,0 +1,5 @@
+season,label,month_1,month_2,month_3,month_4,month_5,month_6,month_7,month_8,month_9,month_10,month_11,month_12
+1,Winter,62,57,40,0,0,0,0,0,0,0,0,22
+2,Spring,0,0,22,60,62,40,0,0,0,0,0,0
+3,Summer,0,0,0,0,0,20,62,62,44,0,0,0
+4,Fall,0,0,0,0,0,0,0,0,16,62,60,40

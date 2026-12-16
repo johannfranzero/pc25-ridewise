@@ -1,0 +1,5 @@
+model,description,mae,rmse,mape,mdape,worst_day,worst_day_ape,coverage_95,best,vs_baseline_mape
+naive,Naive (tomorrow = today),1236.1,1814.5,72.6,12.4,2012-12-26,1092.5,100,FALSE,-4.2
+seasonal_naive,Seasonal naive (same weekday last week) - baseline,1696.6,2343.9,76.8,15.9,2012-12-26,1162.1,96.4,FALSE,0
+ets,"ETS ETS(M,A,N)",1545.7,2231,89.2,14.1,2012-12-26,1293,82.1,FALSE,12.4
+arima,"ARIMA (1,1,1)(1,0,2)[7]",1222.8,1762.9,70.5,10.5,2012-12-26,1080.5,80.4,TRUE,-6.3

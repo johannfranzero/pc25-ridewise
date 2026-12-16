@@ -1,0 +1,22 @@
+field,type,unit,description,source,role,transformation,in_daily_file
+instant,numeric,-,Row index from the source file,UCI: instant,ID,None,Yes
+date,date,YYYY-MM-DD,Calendar date,UCI: dteday,Time index,Parsed as Date,Yes
+hr,numeric,hour 0-23,Hour of day (hourly file only),UCI: hr,Predictor (via hour block),None,No
+datetime,datetime,YYYY-MM-DD HH:MM:SS,"Date + hour (local D.C. clock time, stored with UTC label to avoid DST artefacts; hourly file only)",Derived,Time index,date + hr hours,No
+year,factor,category,"Year (2011, 2012)",UCI: yr,Predictor,0/1 -> 2011/2012,Yes
+season,factor,category,"Season: Winter, Spring, Summer, Fall",UCI: season,Predictor,1-4 -> Winter/Spring/Summer/Fall (checked against months),Yes
+month,factor,category,Month (Jan-Dec),UCI: mnth,Descriptive,1-12 -> month.abb,Yes
+weekday,factor,category,Day of week (Sun-Sat),UCI: weekday,Descriptive,0-6 -> Sun-Sat (0 = Sunday),Yes
+holiday,factor,category,Public holiday (Yes/No),UCI: holiday,Descriptive,0/1 -> No/Yes,Yes
+workingday,factor,category,Working day: not weekend and not holiday (Yes/No),UCI: workingday,Predictor / group,0/1 -> No/Yes,Yes
+weather,factor,category,"Weather: Clear, Mist/Cloudy, Rain/Snow",UCI: weathersit,Predictor / group,1-3 labelled; code 4 merged into 3,Yes
+temp_c,numeric,degrees C,Air temperature,UCI: temp,Predictor / covariate,temp x 41,Yes
+atemp_c,numeric,degrees C,Feels-like temperature,UCI: atemp,Excluded (collinear with temp_c),atemp x 50,Yes
+humidity,numeric,percent,Relative humidity; 0 readings set to NA,UCI: hum,Predictor,hum x 100; 0 -> NA; imputed later with TRAINING median,Yes
+windspeed_kmh,numeric,km/h,Wind speed; 0 readings set to NA,UCI: windspeed,Predictor,windspeed x 67; 0 -> NA; imputed later with TRAINING median,Yes
+casual,numeric,rentals,Rentals by casual (non-member) users,UCI: casual,Descriptive only (leaks target),None,Yes
+registered,numeric,rentals,Rentals by registered members,UCI: registered,Descriptive only (leaks target),None,Yes
+cnt,numeric,rentals,Total rentals in the hour/day (casual + registered),UCI: cnt,Target / outcome,None,Yes
+windspeed_zero_flag,integer,0/1,1 if the raw windspeed was 0 (treated as missing),Derived,Audit flag,windspeed == 0,Yes
+humidity_zero_flag,integer,0/1,1 if the raw humidity was 0 (treated as missing),Derived,Audit flag,hum == 0,Yes
+cnt_outlier_flag,integer,0/1,"1 if cnt is outside the IQR fences (Q1 - 1.5 IQR, Q3 + 1.5 IQR); computed separately for each file",Derived,Audit flag,IQR rule; rows kept,Yes
