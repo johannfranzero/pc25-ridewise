@@ -22,10 +22,11 @@ All results (numbers, tables, figures, models and forecasts) are **computed by t
 
 | Member | Role | Contributions |
 |---|---|---|
-| [MEMBER 1] | [ROLE] | [CONTRIBUTIONS] |
-| [MEMBER 2] | [ROLE] | [CONTRIBUTIONS] |
-| [MEMBER 3] | [ROLE] | [CONTRIBUTIONS] |
-| [MEMBER 4] | [ROLE] | [CONTRIBUTIONS] |
+| Firmalan, Johann Franz F. | Leader · integration | Project planning and task assignment; shared setup (`R/00_setup.R`) and the main pipeline (`04_Analysis_Pipeline.R`); Shiny dashboard and login (`dashboard/`); renv environment and GitHub repository; final review of all deliverables |
+| Suay, Joseph Miller | Data cleaning & EDA | Data validation, cleaning and quality audit (`R/01_clean.R`); cleaned dataset and data dictionary (`05_Cleaned_Dataset.csv`, `06_Data_Dictionary.csv`); descriptive statistics and EDA charts (`R/02_eda.R`) |
+| Empeno, Aj | Inferential statistics | Hypothesis tests: ANOVA with Tukey HSD, Welch t-test, chi-square and assumption checks (`R/03_inference.R`); ANCOVA and factorial ANOVA (`R/06_ancova.R`) |
+| Francisco, Angelo | Predictive modelling | Linear regression with diagnostics, VIF and what-if model (`R/04_regression.R`); logistic regression for high-demand hours, thresholds and ROC (`R/05_classification.R`) |
+| Esgueraa, Chadimeyl | Forecasting & reporting | Time-series decomposition, holdout comparison and 8-week forecast (`R/07_timeseries.R`); recommendations (`R/08_recommendations.R`); project report and presentation (`reports/`) |
 
 ---
 

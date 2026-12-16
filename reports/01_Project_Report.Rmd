@@ -1,7 +1,7 @@
 ---
 title: "RideWise: Bike-Share Demand Intelligence"
 subtitle: "PC25 R Language w/Lab, Final Project (Week 17), Section 3.6-BSIT, National Teachers College"
-author: "[GROUP NUMBER] · [MEMBER 1], [MEMBER 2], [MEMBER 3], [MEMBER 4]"
+author: "[GROUP NUMBER] · Firmalan, Johann Franz F. (Leader) · Suay, Joseph Miller · Empeno, Aj · Francisco, Angelo · Esgueraa, Chadimeyl"
 date: "`r format(Sys.Date(), '%d %B %Y')`"
 output:
   bookdown::html_document2:
@@ -383,6 +383,16 @@ Randomness is fixed with `set.seed(2026)`; all paths are relative via `here::her
 ```{r session}
 sessionInfo()
 ```
+
+# Team and contributions {-}
+
+| Member | Role | Contributions |
+|---|---|---|
+| Firmalan, Johann Franz F. | Leader · integration | Project planning and task assignment; shared setup (`R/00_setup.R`) and main pipeline (`04_Analysis_Pipeline.R`); Shiny dashboard and login (`dashboard/`); renv environment and GitHub repository; final review |
+| Suay, Joseph Miller | Data cleaning & EDA | Data validation, cleaning and quality audit (`R/01_clean.R`); cleaned dataset and data dictionary; descriptive statistics and EDA charts (`R/02_eda.R`) |
+| Empeno, Aj | Inferential statistics | ANOVA with Tukey HSD, Welch t-test, chi-square and assumption checks (`R/03_inference.R`); ANCOVA and factorial ANOVA (`R/06_ancova.R`) |
+| Francisco, Angelo | Predictive modelling | Linear regression, diagnostics, VIF and what-if model (`R/04_regression.R`); logistic regression, thresholds and ROC (`R/05_classification.R`) |
+| Esgueraa, Chadimeyl | Forecasting & reporting | Time-series decomposition, holdout comparison and 8-week forecast (`R/07_timeseries.R`); recommendations (`R/08_recommendations.R`); report and presentation |
 
 # References {-}
 

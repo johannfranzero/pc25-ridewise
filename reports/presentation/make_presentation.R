@@ -90,7 +90,7 @@ slides <- list(
     div(class = "kicker", "PC25 R Language w/Lab · Final Project · 3.6-BSIT"),
     h1("RideWise: Bike-Share Demand Intelligence"),
     div(class = "sub", "How should the operator size the active fleet, schedule rebalancing crews and time maintenance so supply meets rental demand?"),
-    p(style = "margin-top:28px;font-size:16px;color:#C9D3E4", "[GROUP NUMBER] · [MEMBER 1] · [MEMBER 2] · [MEMBER 3] · [MEMBER 4]"),
+    p(style = "margin-top:28px;font-size:16px;color:#C9D3E4", "Firmalan, Johann Franz F. (Leader) · Suay, Joseph Miller · Empeno, Aj · Francisco, Angelo · Esgueraa, Chadimeyl"),
     p(style = "font-size:14px;color:#9AA9C2", "National Teachers College"),
     div(class = "foot", span("RideWise · PC25 Final Project"), span(1))),
 
@@ -242,7 +242,20 @@ slides <- list(
                   tags$li("Associations, not causes"),
                   tags$li("Demand-based service cuts could reduce equitable access; weigh coverage too"))))),
 
-  # 13 Thanks
+  # 13 Team
+  slide("Team", "Who did what",
+    mini_table(tibble::tibble(
+      Member = c("Firmalan, Johann Franz F. (Leader)", "Suay, Joseph Miller", "Empeno, Aj",
+                 "Francisco, Angelo", "Esgueraa, Chadimeyl"),
+      Role = c("Leader · integration", "Data cleaning & EDA", "Inferential statistics",
+               "Predictive modelling", "Forecasting & reporting"),
+      `Main work` = c("Planning; R/00_setup.R and 04_Analysis_Pipeline.R; Shiny dashboard and login; renv and GitHub; final review",
+                      "R/01_clean.R (validation, cleaning, quality audit); cleaned dataset and data dictionary; R/02_eda.R",
+                      "R/03_inference.R (ANOVA, Tukey, Welch t-test, chi-square); R/06_ancova.R (ANCOVA, factorial ANOVA)",
+                      "R/04_regression.R (linear models, diagnostics, VIF, what-if); R/05_classification.R (logistic, ROC, thresholds)",
+                      "R/07_timeseries.R (STL, holdout, 8-week forecast); R/08_recommendations.R; report and presentation")))),
+
+  # 14 Thanks
   tags$section(class = "slide title",
     div(class = "kicker", "Thank you"), h1("Questions?"),
     div(class = "sub", "Report: 02_Project_Report.html · Dashboard: shiny::runApp(\"dashboard\") · Code: 04_Analysis_Pipeline.R"),
